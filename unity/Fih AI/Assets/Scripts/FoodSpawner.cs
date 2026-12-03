@@ -16,7 +16,12 @@ public class FoodSpawner : Spawner
         );
 
         m_lastFoodObject = spawnedObject;
+
+        Debug.Log("Food spawned!");
     }
+
+    // Public method to request food spawning
+    public void SpawnFood(){ Spawn(); }
 
     public bool HasFoodSpawned() { return m_lastFoodObject != null; }
 

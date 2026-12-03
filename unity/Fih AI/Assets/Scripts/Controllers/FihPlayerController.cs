@@ -2,9 +2,12 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody))]
-public class FihController : MonoBehaviour
+[RequireComponent(typeof(Fih))]
+public class FihPlayerController : MonoBehaviour
 {
+    /* - - - - - - - - - - - - - - - - - - - - */
+    private Fih fih;
+
     /* - - - - - - - - - - - - - - - - - - - - */
     [Header("Movements")]
     private Vector2 m_moveInput;      // WASD (X = left/right, Y = forward/back)
@@ -14,7 +17,6 @@ public class FihController : MonoBehaviour
     private CinemachineCamera m_freelookCamera_cinemachine;
 
     /* - - - - - - - - - - - - - - - - - - - - */
-    private Rigidbody m_rigidbody;
 
     public float m_quoefficientRecentrement = 4f;
     public float m_forceRecentrement = 0.6f;
@@ -29,8 +31,7 @@ public class FihController : MonoBehaviour
 
     private void Awake()
     {
-        m_rigidbody = GetComponent<Rigidbody>();
-        m_rigidbody.useGravity = true; // Fish floats in 3D water
+        fih = GetComponent<Fih>();
 
         m_moveAction = InputSystem.actions.FindAction("Move");
         m_elevationAction = InputSystem.actions.FindAction("Elevation");
@@ -41,7 +42,7 @@ public class FihController : MonoBehaviour
     {
         /* - - - - - WASD - - - - - */
         m_moveInput = m_moveAction.ReadValue<Vector2>();
-        m_elevationInput = m_elevationAction.ReadValue<float>();
+        m_elevationInput = m_elevationAction.ReadValue<float>(); 
     }
 
     private void FixedUpdate()
@@ -52,10 +53,10 @@ public class FihController : MonoBehaviour
         if (direction.sqrMagnitude > 1f) direction.Normalize();
 
         Vector3 worldMove = transform.TransformDirection(direction);
-        m_rigidbody.linearVelocity = Vector3.ClampMagnitude(m_rigidbody.linearVelocity + worldMove, 5f);
+        fih.Bouger(worldMove);
 
         // 2. Smooth Yaw (Y) toward camera, while leveling Pitch (X) and Roll (Z) to 0
-        Quaternion currentRot = m_rigidbody.rotation;
+        Quaternion currentRot = fih.Rigidbody.rotation;
         Quaternion targetYaw = Quaternion.Euler(0f, m_freelookCamera.transform.eulerAngles.y, 0f);
 
         // Keep multiplier inside Exp() so 't' never exceeds 1.0f
@@ -66,7 +67,7 @@ public class FihController : MonoBehaviour
         Quaternion blendedYaw = Quaternion.Slerp(currentRot, targetYaw, tYaw);
         Quaternion finalRot = Quaternion.Slerp(blendedYaw, Quaternion.Euler(0f, blendedYaw.eulerAngles.y, 0f), tLevel);
 
-        m_rigidbody.MoveRotation(finalRot);
+        fih.Rigidbody.MoveRotation(finalRot);
 
         // 3. Smooth Camera Dutch (Roll)
         float currentDutch = m_freelookCamera_cinemachine.Lens.Dutch;
@@ -79,7 +80,7 @@ public class FihController : MonoBehaviour
     public void Die()
     {
         GetComponent<BoxCollider>().enabled = false;
-        enabled = false;
+        fih.enabled = false;
     }
 
 }

@@ -16,9 +16,7 @@ public class ProjectileSpawner : Spawner
     }
 
     protected override void Spawn() {
-        Quaternion rotation = m_direction.sqrMagnitude > 0f
-            ? Quaternion.LookRotation(m_direction.normalized)
-            : Quaternion.identity;
+        Quaternion rotation = m_direction.sqrMagnitude > 0f ? Quaternion.LookRotation(m_direction.normalized) : Quaternion.identity;
 
         GameObject spawnedObject = Instantiate(
             m_prefabObject,
