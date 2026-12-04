@@ -1,6 +1,6 @@
 {
   "type": "fiche-0-projet-inspirant",
-  "date": "2026-12-04T00:47:15.314Z",
+  "date": "2026-12-04T01:00:11.617Z",
   "identite": {
     "nomEtudiant": "Cédric Simard",
     "depotGithub": "https://github.com/enderbird/intelligence-projet-intelligent-2026"
@@ -156,9 +156,7 @@
         "etoilesLangages": [
           "Python (entraînement)",
           "C# (agent et Unity)",
-          "YAML (configuration)",
-          "",
-          ""
+          "YAML (configuration)"
         ],
         "etoilesAlgorithme": [
           "Behavioral Cloning (BC)",
