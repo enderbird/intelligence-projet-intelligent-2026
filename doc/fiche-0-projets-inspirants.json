@@ -1,0 +1,181 @@
+{
+  "type": "fiche-0-projet-inspirant",
+  "date": "2026-12-04T00:47:15.314Z",
+  "identite": {
+    "nomEtudiant": "Cédric Simard",
+    "depotGithub": "https://github.com/enderbird/intelligence-projet-intelligent-2026"
+  },
+  "etat": {
+    "copieActive": 2,
+    "dixUrlsRecherche": [
+      {
+        "titre": "AI Learns to Walk (deep reinforcement learning)",
+        "url": "https://www.youtube.com/watch?v=L_4BPjLBF4E"
+      },
+      {
+        "titre": "Can AI Run McDonalds?",
+        "url": "https://www.youtube.com/watch?v=udsdVliG-1M"
+      },
+      {
+        "titre": "I Forced AI To Learn 4D",
+        "url": "https://www.youtube.com/watch?v=1BDYSxsVMAE"
+      },
+      {
+        "titre": "2,351,672 Attempts to Beat One World Record",
+        "url": "https://www.youtube.com/watch?v=nF4FxCTq6-Y"
+      },
+      {
+        "titre": "AI Learns to Race Hurdles (deep reinforcement learning)",
+        "url": "https://www.youtube.com/watch?v=MrbizZybHi4"
+      },
+      {
+        "titre": "Teach your AI! Imitation Learning with Unity ML-Agents!",
+        "url": "https://www.youtube.com/watch?v=supqT7kqpEI&t=52s"
+      },
+      {
+        "titre": "I Forced 4 AIs to Work Together While Being Chained...(it was bad)",
+        "url": "https://www.youtube.com/watch?v=gQRLoGWaK4k"
+      },
+      {
+        "titre": "I let AI play Minecraft One Block",
+        "url": "https://www.youtube.com/watch?v=RQqqm7qk8bk"
+      },
+      {
+        "titre": "AI Simulates Civilization in Minecraft",
+        "url": "https://www.youtube.com/watch?v=OSGSROIs8cI"
+      },
+      {
+        "titre": "10 AIs Play Mafia",
+        "url": "https://www.youtube.com/watch?v=JhBtg-lyKdo"
+      }
+    ],
+    "copies": [
+      {
+        "mode": "court",
+        "nomProjet": "Can AI Run McDonalds? (b2studios, 2026)",
+        "urlsProjet": [
+          "https://www.youtube.com/watch?v=udsdVliG-1M",
+          ""
+        ],
+        "sourcesResume": "Aucune banque de données externe. L'environnement est entièrement simulé dans un restaurant créé avec un moteur de jeu. Les données sont générées par la simulation : commandes aléatoires (sur place ou service à l'auto), cibles de mains aléatoires et poussées aléatoires. Une bibliothèque de poses de chute capturées par l'auteur sert à entraîner la récupération.",
+        "imageResumeData": "",
+        "imageResumeUrl": "illustration/projet-inspirant-1.png",
+        "resumerProjet": "Des agents « ragdoll » (personnages physiques simulés) tentent de faire fonctionner un restaurant de restauration rapide. Chaque agent est contrôlé par un réseau de neurones entraîné par apprentissage par renforcement (PPO avec bonus d'entropie) sur une bibliothèque de réseaux de neurones maison calculée sur GPU. Deux politiques se partagent le contrôle : une IA de marche, récompensée pour ne pas tomber, avancer vers une cible, alterner les pas et garder les mains près de cibles, et une IA de récupération, récompensée selon la hauteur du bassin. Le système bascule de l'une à l'autre selon la hauteur du bassin. Un graphe de navigation avec recherche de chemin guide les déplacements, et une architecture de tableau noir (blackboard), de l'IA symbolique, répartit les tâches des commandes entre les agents. Après environ 12 h de simulation : 120 commandes livrées (~13 min par commande), 17 commandes non assemblées et ~24 % des aliments brûlés. L'auteur conclut que l'IA ne peut pas vraiment gérer un McDonald's.",
+        "niveauDifficulte": "Avancé : bibliothèque de réseaux de neurones maison sur GPU, apprentissage par renforcement avec physique, deux politiques combinées et coordination multi-agents.",
+        "tempsRealisation": "Plusieurs semaines (estimation; durée non précisée dans la vidéo).",
+        "tempsEntrainement": "~8 h pour la marche + ~3 h pour la récupération, puis ~12 h de simulation pour évaluer le système.",
+        "sourcesDetaillees": "Vidéo originale : https://www.youtube.com/watch?v=udsdVliG-1M. Les détails techniques et les durées sont ceux rapportés dans la description fournie; aucune autre documentation technique n'est indiquée.",
+        "dataAugmentation": "Pas de data augmentation au sens classique. Le projet utilise plutôt de la randomisation de l'environnement : commandes aléatoires, cibles de mains aléatoires et poussées aléatoires pour déstabiliser l'agent. La gravité est réduite au début de l'entraînement. Une bibliothèque de poses de chute capturées par l'auteur est utilisée pour entraîner la récupération.",
+        "formatInformatique": "Environnement de restaurant simulé dans un moteur de jeu; agents physiques de type ragdoll; réseaux de neurones maison calculés sur GPU. Les formats de fichiers précis ne sont pas indiqués.",
+        "formatMathematique": "Apprentissage par renforcement PPO avec bonus d'entropie. Les récompenses portent notamment sur l'équilibre, le déplacement vers une cible, l'alternance des pas et la position des mains. La politique de récupération est récompensée selon la hauteur du bassin. Les dimensions exactes des observations et des réseaux ne sont pas précisées.",
+        "formatIntelligence": "Données générées par la simulation : commandes, cibles et perturbations aléatoires. Les poses de chute capturées constituent une bibliothèque de comportements pour l'entraînement de la politique de récupération. Aucune annotation de type classification d'images n'est mentionnée.",
+        "etoilesLangages": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "etoilesAlgorithme": [
+          "",
+          "",
+          ""
+        ],
+        "etoilesStructure": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "codeStructure": "Réseau de neurones maison sur GPU; deux politiques distinctes (marche et récupération) avec bascule selon la hauteur du bassin; graphe de navigation et recherche de chemin; tableau noir (blackboard) pour répartir les tâches entre agents. Le code source détaillé et les paramètres internes ne sont pas fournis dans les informations disponibles.",
+        "explicationsResultats": "Après environ 12 h de simulation, le système a livré 120 commandes, soit environ 13 minutes par commande. 17 commandes sont restées non assemblées et environ 24 % des aliments ont brûlé. Ces résultats illustrent les limites du système pour gérer seul un restaurant de restauration rapide.",
+        "imageResultatsData": "",
+        "imageResultatsUrl": ""
+      },
+      {
+        "mode": "court",
+        "nomProjet": "2,351,672 Attempts to Beat One World Record (Yosh, 2026) – IA de Trackmania sur la piste A12",
+        "urlsProjet": [
+          "https://www.youtube.com/watch?v=nF4FxCTq6-Y",
+          "https://github.com/Linesight-RL/linesight"
+        ],
+        "sourcesResume": "Aucune banque de données externe. L'IA génère ses propres données en jouant à Trackmania dans une simulation. Les 100 meilleurs runs humains sur A12 sont également utilisés pour définir un « couloir » de guidage; la provenance de ces runs n'est pas précisée.",
+        "imageResumeData": "",
+        "imageResumeUrl": "illustration/projet-inspirant-2.png",
+        "resumerProjet": "Yosh entraîne une intelligence artificielle à battre un record du monde sur la piste A12 du jeu Trackmania en utilisant l'apprentissage par renforcement. L'IA apprend à conduire en effectuant des millions de tentatives et en recevant des récompenses selon sa progression sur le circuit. Pour l'aider à découvrir des raccourcis très difficiles, Yosh utilise les trajectoires des 100 meilleurs joueurs humains afin de guider son apprentissage. L'IA utilise un réseau neuronal pour analyser l'état du jeu et choisir les meilleures actions, tout en explorant différentes possibilités grâce à des perturbations aléatoires. Après plus de 2,3 millions de tentatives, elle réussit à battre le record avec un temps de 10,36 secondes, en découvrant et en exploitant des techniques de conduite et des bugs physiques du jeu.",
+        "niveauDifficulte": "Expert : apprentissage par renforcement sur un jeu à physique complexe, guidage par runs humains, exploration forcée; IA développée depuis des années.",
+        "tempsRealisation": "Plusieurs années de développement de l'IA selon l'auteur; durée propre au projet A12 non précisée (estimation : plusieurs mois).",
+        "tempsEntrainement": "Au moins 200 h pour le premier run sous 12 s, puis plusieurs heures supplémentaires (durée totale non précisée); 2 351 672 tentatives au total.",
+        "sourcesDetaillees": "Vidéo : https://www.youtube.com/watch?v=nF4FxCTq6-Y. Dépôt du projet : https://github.com/Linesight-RL/linesight. Documentation : https://linesight-rl.github.io/linesight/build/html/. Les deux liens de documentation identiques dans le texte source ont été ramenés à une seule URL.",
+        "dataAugmentation": "Aucune data augmentation classique n'est décrite. L'IA génère ses propres données en jouant à Trackmania. Les trajectoires des 100 meilleurs runs humains servent de couloir de guidage, et des perturbations aléatoires favorisent l'exploration.",
+        "formatInformatique": "Environnement de jeu Trackmania, piste A12; code du projet disponible sur GitHub (Linesight-RL/linesight) et documentation en ligne. Les formats précis des données et le langage de programmation ne sont pas précisés dans le texte fourni.",
+        "formatMathematique": "Apprentissage par renforcement : le réseau neuronal analyse l'état du jeu et choisit les actions; les récompenses dépendent de la progression sur le circuit. Les trajectoires humaines guident l'exploration. Les dimensions des observations, les fonctions de récompense exactes et les hyperparamètres ne sont pas précisés.",
+        "formatIntelligence": "Données de jeu générées automatiquement pendant les tentatives de l'IA, auxquelles s'ajoutent les trajectoires des 100 meilleurs joueurs humains sur A12. La provenance et le format exacts de ces trajectoires ne sont pas indiqués.",
+        "etoilesLangages": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "etoilesAlgorithme": [
+          "",
+          "",
+          ""
+        ],
+        "etoilesStructure": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "codeStructure": "Réseau neuronal entraîné par apprentissage par renforcement; utilisation de trajectoires humaines pour définir un couloir de guidage; exploration de différentes possibilités par perturbations aléatoires. Le dépôt GitHub et sa documentation contiennent les détails d'implémentation.",
+        "explicationsResultats": "L'IA a effectué 2 351 672 tentatives et a finalement obtenu un temps de 10,36 secondes sur A12, battant le record visé. Le texte fourni indique qu'il a fallu au moins 200 heures pour atteindre le premier run sous 12 secondes, puis plusieurs heures supplémentaires. La durée totale exacte n'est pas précisée.",
+        "imageResultatsData": "",
+        "imageResultatsUrl": ""
+      },
+      {
+        "mode": "long",
+        "nomProjet": "Teach your AI! Imitation Learning with Unity ML-Agents",
+        "urlsProjet": [
+          "https://www.youtube.com/watch?v=supqT7kqpEI&t=52s",
+          "https://github.com/Unity-Technologies/ml-agents"
+        ],
+        "sourcesResume": "Démonstrations de gameplay réalisées manuellement par un joueur humain dans un environnement 3D simulé avec Unity. Le joueur se déplace vers un bouton, l'active, puis récupère la nourriture. Le composant Demonstration Recorder enregistre les observations et les actions dans des fichiers .demo. Aucune banque de données externe n'est utilisée. Le nombre exact d'échantillons et de démonstrations n'est pas précisé.",
+        "imageResumeData": "",
+        "imageResumeUrl": "illustration/projet-inspirant-3.png",
+        "resumerProjet": "Ce projet entraîne une intelligence artificielle à réaliser une tâche dans un jeu 3D avec Unity ML-Agents en utilisant l'apprentissage par imitation. Contrairement au Reinforcement Learning classique, où l'agent apprend en essayant des actions et en recevant des récompenses, l'apprentissage par imitation lui permet d'observer les actions d'un joueur humain et de reproduire son comportement. Le joueur contrôle un personnage qui doit se déplacer vers un bouton, l'activer pour faire apparaître une nourriture, puis aller récupérer cette nourriture. Le Demonstration Recorder enregistre les observations et les actions. Le projet utilise Behavioral Cloning (BC), qui apprend à reproduire les actions humaines, et Generative Adversarial Imitation Learning (GAIL), où un discriminateur tente de distinguer les comportements humains de ceux de l'agent. Ces techniques peuvent être combinées au Reinforcement Learning et aux récompenses extrinsèques. Le résultat est un agent qui accomplit automatiquement la tâche sans que le programmeur ait à coder directement chacun de ses déplacements.",
+        "niveauDifficulte": "Intermédiaire à avancé.",
+        "tempsRealisation": "Environ 4 à 8 heures pour reproduire le tutoriel (estimation fournie).",
+        "tempsEntrainement": "Quelques minutes à plusieurs heures selon les démonstrations et les paramètres.",
+        "sourcesDetaillees": "Vidéo originale : https://www.youtube.com/watch?v=supqT7kqpEI&t=52s. Toolkit Unity ML-Agents : https://github.com/Unity-Technologies/ml-agents. Documentation sur l'apprentissage par imitation : https://github.com/Unity-Technologies/ml-agents/blob/develop/docs/Training-Imitation-Learning.md. La documentation décrit notamment les démonstrations, Behavioral Cloning et GAIL.",
+        "dataAugmentation": "Pas de data augmentation classique (rotation, retournement ou ajout de bruit). Le projet utilise une randomisation de l'environnement : la position initiale du personnage et celle du bouton sont randomisées, et l'environnement est réinitialisé entre les épisodes. Cela évite que l'agent apprenne uniquement une séquence de déplacements correspondant à une position fixe. Le script FoodAgent.cs utilise notamment OnEpisodeBegin().",
+        "formatInformatique": "Environnement : scène 3D Unity. Données d'entraînement : fichiers de démonstration .demo contenant les observations et les actions. Configuration d'entraînement : fichier YAML (foodagen.yaml). Script de contrôle : C# dans Unity. Entraînement : Python avec Unity ML-Agents. Visualisation des courbes : TensorBoard. Aucun fichier JPEG, PNG ou CSV n'est utilisé comme dataset principal. Le système d'exploitation et le modèle de GPU ne sont pas précisés.",
+        "formatMathematique": "Les observations forment un vecteur de 6 valeurs flottantes, de forme (6,) : état du bouton (1 s'il peut être utilisé, 0 sinon), direction vers le bouton, état de la nourriture (1 si elle est apparue, 0 sinon), direction vers la nourriture si elle existe et composantes restantes des vecteurs de direction. Les actions sont discrètes : immobile, gauche, droite, avant, arrière et utiliser le bouton. Aucun reshape d'image n'est nécessaire, car le réseau reçoit des observations numériques et non des images.",
+        "formatIntelligence": "Les annotations sont remplacées par des démonstrations comportementales .demo. Chaque démonstration contient les observations de l'environnement, les actions du joueur, les étapes des épisodes et les récompenses obtenues. Il ne s'agit pas d'annotations YOLO ou COCO ni d'images classées : les étiquettes comportementales proviennent directement des actions humaines enregistrées.",
+        "etoilesLangages": [
+          "Python (entraînement)",
+          "C# (agent et Unity)",
+          "YAML (configuration)",
+          "",
+          ""
+        ],
+        "etoilesAlgorithme": [
+          "Behavioral Cloning (BC)",
+          "GAIL",
+          "Reinforcement Learning (RL)"
+        ],
+        "etoilesStructure": [
+          "Entrée : vecteur de 6 valeurs float",
+          "Réseau neuronal ML-Agents; nombre de couches et neurones non précisé",
+          "Sortie : 6 actions discrètes",
+          "Récompenses positives pour activer le bouton et récupérer la nourriture; négative par action"
+        ],
+        "codeStructure": "Extrait de configuration YAML fourni :\n\nreward_signals:\n  gail:\n    strength: 0.5\n    demo_path: demos/food agent demo.demo\n\nbehavioral_cloning:\n  strength: 0.5\n  demo_path: demos/food agent demo.demo\n\nLa force de Behavioral Cloning est de 0.5 et celle de GAIL est de 0.5 dans la démonstration. Le chemin des démonstrations est défini par demo_path. Le créateur explique qu'il est possible de réduire les forces de BC et GAIL à environ 0.1 après l'apprentissage initial pour donner davantage d'importance aux récompenses. Le learning rate, le batch size, le nombre d'époques et le nombre total de steps ne sont pas précisés.",
+        "explicationsResultats": "Au début, avec uniquement le Reinforcement Learning, l'agent effectue des actions aléatoires et a de la difficulté à réaliser les étapes dans le bon ordre. Après l'ajout des démonstrations humaines et des techniques BC et GAIL, l'apprentissage devient plus rapide : les agents apprennent à se déplacer vers le bouton, à l'activer, puis à récupérer la nourriture. TensorBoard permet de suivre Reward, qui augmente fortement lorsque l'agent commence à réussir, et Episode Length, qui diminue lorsque l'agent termine la tâche plus rapidement. Le modèle final accomplit les trois étapes sans intervention humaine; une deuxième version entraînée plus longtemps se déplace plus rapidement et directement vers les objectifs. Aucune précision numérique en pourcentage ni valeur précise de loss n'est fournie. La matrice de confusion n'est pas applicable, car il ne s'agit pas d'une tâche de classification. Forces : apprentissage accéléré par les démonstrations, capacité à apprendre plusieurs actions successives et possibilité de combiner plusieurs méthodes. Limites : la qualité des démonstrations influence l'apprentissage; des démonstrations insuffisantes ou incorrectes peuvent produire un mauvais comportement; BC seul ne garantit pas de dépasser les démonstrations; les paramètres BC, GAIL et les récompenses doivent être ajustés.",
+        "imageResultatsData": "",
+        "imageResultatsUrl": "illustration/projet-inspirant-3-1.png"
+      }
+    ]
+  }
+}
