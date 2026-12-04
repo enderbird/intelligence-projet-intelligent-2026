@@ -319,16 +319,16 @@ Le concept de l'univers et les principales données nécessaires à l'agent sont
 
 ## Éléments à compléter ou à vérifier
 
-- [ ] Construire et versionner la scène Unity fonctionnelle sans IA.
+- [x] Construire et versionner la scène Unity fonctionnelle sans IA.
 - [ ] Implémenter le script de l'agent et `CollectObservations()`.
 - [ ] Confirmer le nombre et l'ordre exacts des observations.
-- [ ] Implémenter `OnActionReceived()` et relier les actions aux forces appliquées au `Rigidbody`.
-- [ ] Implémenter la génération aléatoire de la nourriture et ajouter l'extrait de code réel.
-- [ ] Définir les limites du rayon de génération de la nourriture.
-- [ ] Définir les valeurs numériques des récompenses et pénalités.
+- [x] Implémenter `OnActionReceived()` et relier les actions aux forces appliquées au `Rigidbody`.
+- [x] Implémenter la génération aléatoire de la nourriture et ajouter l'extrait de code réel.
+- [x] Définir les limites du rayon de génération de la nourriture.
+- [x] Définir les valeurs numériques des récompenses et pénalités.
 - [ ] Définir les conditions de fin d'épisode (mort et/ou limite de temps).
-- [ ] Vérifier les collisions avec le fond et la détection de nourriture.
-- [ ] Préparer la configuration YAML d'entraînement.
+- [x] Vérifier les collisions avec le fond et la détection de nourriture.
+- [x] Préparer la configuration YAML d'entraînement.
 - [ ] Ajouter les liens directs vers la scène Unity, les scripts et les fichiers de configuration dans GitHub.
 - [ ] Vérifier et documenter les licences des outils et ressources utilisés.
 
