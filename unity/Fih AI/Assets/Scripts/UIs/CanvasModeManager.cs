@@ -37,7 +37,7 @@ public class CanvasModeManager : MonoBehaviour
     }
 
     private void Start() {
-        SetPlayerMode();
+        SetAgentMode();
     }
 
     private void OnButtonClickedChangeModeAgent() {

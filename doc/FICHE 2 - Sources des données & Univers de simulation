@@ -8,13 +8,13 @@
 - **Projet :** [fIAh (Fish AI) — Apprentissage autonome de la nage et de la recherche de nourriture](https://github.com/enderbird/intelligence-projet-intelligent-2026)
 - **Dépôt GitHub :** https://github.com/enderbird/intelligence-projet-intelligent-2026
 
-> **Note sur l'état de la fiche :** les éléments ci-dessous sont remplis à partir des Fiches 0 et 1. Les éléments qui ne sont pas encore définis ou dont la réalisation n'est pas confirmée sont indiqués comme « À préciser », « À vérifier » ou « À faire ». Les liens vers des fichiers précis du dépôt pourront être ajoutés lorsque leur emplacement sera connu.
+> **Note sur l'état de la fiche :** cette version tient compte des informations des Fiches 0 et 1, des scripts C# fournis et de la configuration actuelle de Unity ML-Agents. Les fonctionnalités confirmées par le code sont distinguées des possibilités d'amélioration et des éléments qui restent à vérifier.
 
 # 1. SOURCES DISPONIBLES
 
 ## A) Sources des projets inspirants
 
-Les trois projets inspirants documentés dans la Fiche 0 sont recensés ci-dessous. Le projet Unity ML-Agents est le plus directement lié à fIAh : il utilise un environnement Unity, des observations numériques et un agent entraîné à accomplir une tâche.
+Les trois projets inspirants documentés dans la Fiche 0 sont recensés ci-dessous. Le projet Unity ML-Agents est la référence technique principale de fIAh, puisqu'il utilise un environnement Unity, des observations numériques et un agent entraîné à accomplir une tâche.
 
 | Projet inspirant                                                                                                    | Nom de la source (et auteur)                                                                                                                                        | Licence                                                                            | URL(s)                                                                                                                                             |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -24,30 +24,31 @@ Les trois projets inspirants documentés dans la Fiche 0 sont recensés ci-desso
 
 **Pertinence pour fIAh :**
 
-- Le projet _Teach your AI!_ constitue la référence principale pour l'utilisation de Unity ML-Agents et l'entraînement d'un agent dans un environnement simulé.
+- Le projet _Teach your AI!_ constitue la référence principale pour l'utilisation de Unity ML-Agents, la collecte des observations et l'entraînement d'un agent dans un environnement simulé. Il est également pertinent pour l'utilisation de démonstrations enregistrées et de l'apprentissage par imitation.
 - _Can AI Run McDonalds?_ est pertinent pour l'utilisation d'une simulation physique et la génération de situations variables.
 - _2,351,672 Attempts to Beat One World Record_ illustre l'apprentissage par essais répétés dans un environnement de jeu. Il est moins directement lié au thème aquatique de fIAh.
 
 ## B) Recherche Internet
 
-Les sources déjà identifiées dans la Fiche 1 sont principalement des outils de création de l'univers et d'entraînement. fIAh ne prévoit pas d'utiliser une banque d'images ou un dataset externe : les données d'entraînement doivent être produites par les interactions entre l'agent et la simulation Unity.
+Les sources identifiées sont principalement des outils de création de l'univers, de simulation physique et d'entraînement. fIAh ne repose pas sur une banque d'images ou un dataset externe : les données d'entraînement sont générées par les interactions entre l'agent et la simulation Unity.
 
-| Type de banque                        | Nom de la source (et auteur)                                                                           | Licence                                                 | URL(s)                                          |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------------------------------------------- |
-| UNIVERS / JEU EXISTANT                | Unity 3D — moteur utilisé pour créer l'environnement aquatique et la simulation physique               | Conditions/licence Unity à vérifier selon l'utilisation | https://unity.com/                              |
-| LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE | Unity Physics — composants `Rigidbody` et `Collider` prévus pour le corps du poisson et les collisions | Inclus dans Unity ; conditions Unity à vérifier         | https://docs.unity3d.com/                       |
-| BDD / REST / OUTIL IA                 | Unity ML-Agents Toolkit (Unity Technologies) — collecte des observations et entraînement de l'agent    | Licence du dépôt à vérifier pour la version retenue     | https://github.com/Unity-Technologies/ml-agents |
-| LIBRAIRIE / IA                        | PyTorch — utilisé par le processus d'entraînement de ML-Agents                                         | Licence à vérifier pour la version installée            | https://pytorch.org/                            |
-| LIBRAIRIE MATHÉMATIQUE                | NumPy — manipulation éventuelle de données numériques pendant la préparation ou l'analyse              | Licence à vérifier pour la version installée            | https://numpy.org/                              |
-| VISUALISATION / OUTIL                 | TensorBoard — visualisation prévue des récompenses et de la progression de l'entraînement              | Licence à vérifier pour la version installée            | https://www.tensorflow.org/tensorboard          |
+| Type de banque                        | Nom de la source (et auteur)                                                                                             | Licence                                                 | URL(s)                                          |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------------------------------------------- |
+| UNIVERS / JEU EXISTANT                | Unity 3D — moteur utilisé pour créer l'environnement aquatique et la simulation physique                                 | Conditions/licence Unity à vérifier selon l'utilisation | https://unity.com/                              |
+| LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE | Unity Physics — système physique utilisé pour les composants `Rigidbody` et `Collider`                                   | Inclus dans Unity ; conditions Unity à vérifier         | https://docs.unity3d.com/                       |
+| BDD / REST / OUTIL IA                 | Unity ML-Agents Toolkit (Unity Technologies) — collecte des observations, gestion des actions et entraînement de l'agent | Licence du dépôt à vérifier pour la version retenue     | https://github.com/Unity-Technologies/ml-agents |
+| LIBRAIRIE / IA                        | PyTorch — bibliothèque utilisée par le processus d'entraînement de ML-Agents                                             | Licence à vérifier pour la version installée            | https://pytorch.org/                            |
+| LIBRAIRIE MATHÉMATIQUE                | NumPy — manipulation de données numériques dans l'environnement Python d'entraînement                                    | Licence à vérifier pour la version installée            | https://numpy.org/                              |
+| VISUALISATION / OUTIL                 | TensorBoard — outil de visualisation des résultats et de la progression de l'entraînement                                | Licence à vérifier pour la version installée            | https://www.tensorflow.org/tensorboard          |
 
 **Sources de données propres au projet :**
 
-- Les données seront générées directement par l'environnement 3D de fIAh.
-- Les observations proviendront de l'état physique du poisson et de sa relation avec la nourriture et le fond.
-- Les actions seront les forces continues appliquées au corps du poisson.
-- Les récompenses et pénalités seront calculées pendant la simulation.
-- Aucune banque externe de photos, d'images annotées ou de données tabulaires n'est prévue à ce stade.
+- Les données sont générées directement par l'environnement 3D de fIAh.
+- Les observations proviennent de la disponibilité des objets interactifs et de leur direction relative au poisson.
+- Les actions sont trois valeurs continues représentant les axes X, Y et Z du mouvement.
+- Les récompenses et pénalités sont calculées pendant la simulation.
+- Les démonstrations humaines peuvent être enregistrées avec `DemonstrationRecorder` pour l'apprentissage par imitation.
+- Aucune banque externe de photos, d'images annotées ou de données tabulaires n'est utilisée.
 
 ---
 
@@ -57,141 +58,213 @@ Les sources déjà identifiées dans la Fiche 1 sont principalement des outils d
 
 ### Type de projet et provenance des données
 
-fIAh est un projet de **réseau neuronal dense (MLP) entraîné par apprentissage par renforcement (Reinforcement Learning)**. Il ne repose pas sur un dataset traditionnel préparé à partir d'images. Les données sont générées à la volée par les interactions de l'agent avec un univers virtuel créé dans Unity 3D.
+fIAh est un projet d'intelligence artificielle utilisant **Unity ML-Agents et l'apprentissage par renforcement (Reinforcement Learning)**.
+
+L'agent évolue dans un environnement 3D créé dans Unity. Il doit apprendre à se déplacer, à atteindre un bouton qui déclenche l'apparition de nourriture, puis à rejoindre cette nourriture.
+
+Le projet utilise des observations vectorielles numériques plutôt qu'un dataset traditionnel composé d'images.
 
 L'univers comprend les éléments suivants :
 
-- **Poisson / agent :** corps physique contrôlé par l'intelligence artificielle. Au début du développement, il pourra être représenté par un cube servant de corps physique central.
+- **Poisson / agent :** corps physique contrôlé par l'intelligence artificielle. Il utilise un `Rigidbody` pour participer à la simulation physique.
 - **Environnement aquatique :** espace 3D dans lequel le poisson peut se déplacer.
-- **Fond :** plancher sous-marin représentant une zone dangereuse. Le contact avec le fond entraîne la mort de l'agent et une pénalité importante.
-- **Nourriture :** cible dont la position est générée aléatoirement dans un rayon défini autour du poisson.
-- **Physique :** gravité, friction/résistance, inertie et collisions influencent le mouvement du corps.
-- **Système de récompenses :** récompenses et pénalités calculées selon les déplacements, l'atteinte de la nourriture, les collisions et le temps écoulé.
+- **Fond océanique :** zone dangereuse représentée par un objet possédant un collider. Son contact avec le poisson applique une pénalité et termine l'épisode.
+- **Nourriture :** cible détectée par l'agent à l'aide d'un composant `Food`. Sa génération est gérée par `FoodSpawner`.
+- **Bouton de nourriture :** objet interactif permettant de déclencher l'apparition de nourriture et de recevoir une récompense lorsque son utilisation est détectée.
+- **Spawner :** système qui choisit une position aléatoire pour l'apparition de la nourriture dans une zone définie.
+- **Physique aquatique :** système physique personnalisé dans Fih.cs. Le Rigidbody conserve son inertie, tandis que les forces de nage, la gravité, la flottabilité, la résistance de l'eau et le ralentissement de la rotation sont calculés manuellement.
+- **Système de récompenses :** récompenses et pénalités calculées selon les interactions et les actions de l'agent.
 
 ### Données utilisées pour l'entraînement
 
-Les informations observées ou envisagées pour l'agent sont :
+Le script `FihAgentController` collecte les observations suivantes dans `CollectObservations()` :
 
-- Position du poisson dans l'espace (`X`, `Y`, `Z`).
+| Observation                    | Description                                          | Représentation      |
+| ------------------------------ | ---------------------------------------------------- | ------------------- |
+| Disponibilité du bouton        | Indique si le bouton de nourriture peut être utilisé | 1 valeur            |
+| Direction du bouton            | Direction normalisée vers le bouton                  | 3 valeurs (X, Y, Z) |
+| Disponibilité de la nourriture | Indique si une nourriture est disponible             | 1 valeur            |
+| Direction de la nourriture     | Direction normalisée vers la nourriture              | 3 valeurs (X, Y, Z) |
+
+**Dimension actuelle du vecteur d'observation : 8 valeurs numériques.**
+
+Les informations suivantes ne sont pas actuellement transmises au réseau neuronal par `CollectObservations()` :
+
+- Position absolue du poisson dans l'espace.
 - Orientation et rotation du corps.
 - Vitesse linéaire.
 - Vitesse angulaire.
 - Distance entre le corps et le fond.
-- Direction relative de la nourriture.
-- Distance jusqu'à la nourriture.
-- Actions/forces appliquées par le poisson.
-- Récompenses et pénalités obtenues pendant l'entraînement.
+- Distance numérique jusqu'à la nourriture.
 
-Ces informations seront converties en valeurs numériques de type `float`. Les dimensions exactes du vecteur d'observation restent à confirmer dans l'implémentation.
+Ces informations pourraient être ajoutées ultérieurement si elles deviennent nécessaires à l'apprentissage.
+
+Les observations sont converties en valeurs numériques et transmises à ML-Agents par l'intermédiaire du `VectorSensor`.
 
 ### Variabilité et progression
 
-La variation déjà prévue dans le concept est la génération aléatoire de la nourriture dans une zone définie autour du poisson. Lorsqu'il atteint sa cible :
+La simulation utilise plusieurs mécanismes pour varier les situations rencontrées par l'agent.
 
-1. Le poisson reçoit une récompense.
-2. La nourriture atteinte disparaît.
-3. Une nouvelle nourriture apparaît à une position aléatoire autour du poisson.
-4. Le poisson conserve sa position actuelle et poursuit sa recherche.
+**Position initiale du poisson :**
 
-Cette continuité doit lui permettre d'apprendre à chercher plusieurs nourritures depuis des positions différentes, sans retourner systématiquement au point de départ.
+Au début de chaque épisode, `OnEpisodeBegin()` replace le poisson à une position locale aléatoire.
 
-La difficulté pourra aussi dépendre des paramètres de l'environnement physique et des conditions de départ. **Une progression de difficulté formelle (curriculum) n'est toutefois pas encore définie.**
+Les coordonnées sont générées dans les limites suivantes :
+
+- Axe X : entre -2,5 et 2,5.
+- Axe Y : 0.
+- Axe Z : entre -2 et 2.
+
+Le script réinitialise également la vitesse linéaire et la vitesse angulaire du corps.
+
+**Position de la nourriture :**
+
+Le système `Spawner` possède une zone de génération définie par défaut avec les dimensions suivantes :
+
+- Axe X : 5 unités.
+- Axe Y : 2 unités.
+- Axe Z : 5 unités.
+
+À chaque appel de `ResetSpawner()`, le spawner choisit un décalage aléatoire autour de sa position initiale.
+
+Le `FoodSpawner` utilise ensuite la position actuelle du spawner pour instancier la nourriture.
+
+La position de la nourriture varie donc d'un épisode à l'autre. Elle n'est pas recalculée à chaque appel de `SpawnFood()`, mais lors de la réinitialisation du spawner.
+
+**Gestion du bouton :**
+
+Le bouton possède également une variation de position sur son axe local Z. Lors de `ResetButton()`, sa coordonnée locale Z est choisie aléatoirement entre -2 et 2.
+
+**Gestion de la nourriture et des épisodes :**
+
+Le comportement actuellement implémenté est le suivant :
+
+1. Au début de l'épisode, le poisson et les objets interactifs sont réinitialisés.
+2. L'agent reçoit une observation indiquant la disponibilité du bouton et sa direction.
+3. Lorsque le poisson atteint le bouton, celui-ci est activé.
+4. L'agent reçoit une récompense de `0.2`.
+5. Le `FoodSpawner` génère une nourriture à sa position actuelle.
+6. L'agent reçoit de nouvelles observations indiquant la disponibilité de la nourriture et sa direction.
+7. Lorsque le poisson atteint la nourriture, il reçoit une récompense de `1.0`.
+8. L'objet nourriture est détruit et l'épisode se termine avec `EndEpisode()`.
+
+Si le poisson touche le fond océanique, il reçoit une pénalité de `-1.0` et l'épisode se termine également.
+
+Le fonctionnement actuel ne correspond donc pas à un renouvellement continu de nourriture sans réinitialisation du poisson. Après avoir mangé ou touché le fond, le poisson recommence un nouvel épisode à une position initiale aléatoire.
 
 ### Validité des données
 
-Les données sont pertinentes pour l'apprentissage visé, car elles décrivent directement l'état de l'agent, son environnement, ses actions et les conséquences de celles-ci. Elles sont produites par la simulation au moment de l'entraînement, plutôt que par des annotations manuelles.
+Les données sont pertinentes pour l'apprentissage visé, car elles décrivent directement les objets interactifs, leur disponibilité et leur direction relativement au poisson. Elles sont produites par la simulation au moment de l'entraînement, plutôt que par des annotations manuelles.
 
 La validité dépendra notamment :
 
 - de la cohérence des observations avec la physique réellement simulée ;
 - de la bonne définition des récompenses et pénalités ;
-- de la diversité des positions de nourriture ;
+- de la diversité des positions initiales du poisson ;
+- de la diversité des positions du bouton et de la nourriture ;
 - de la capacité de l'agent à recevoir suffisamment d'information pour contrôler son mouvement.
-
-**À préciser pendant le développement :** les bornes exactes de génération de la nourriture, les conditions initiales du poisson, les valeurs des récompenses et l'éventuelle progression de difficulté.
 
 ## B) Constituez votre vrai jeu de données ou votre univers fonctionnel (sans IA) !
 
-Le jeu de données de fIAh sera constitué par l'univers de simulation Unity. Il n'est pas nécessaire de télécharger un dataset d'images externe.
+Le jeu de données de fIAh est constitué par l'univers de simulation Unity. Il n'est pas nécessaire de télécharger un dataset d'images externe.
 
-L'univers fonctionnel devra comprendre, au minimum :
+L'univers fonctionnel comprend :
 
 - une scène 3D aquatique ;
 - un corps de poisson avec un `Rigidbody` ;
-- un fond avec un `Collider` ;
+- un fond avec un `Collider` configuré en déclencheur ;
 - une nourriture pouvant apparaître à différentes positions ;
-- la détection de l'atteinte de la nourriture ;
-- la possibilité de renouveler la nourriture sans réinitialiser la position du poisson.
+- un système de détection de l'atteinte de la nourriture ;
+- un bouton permettant de déclencher l'apparition de nourriture ;
+- un système de génération aléatoire de nourriture ;
+- un système de gestion des récompenses et des pénalités ;
+- un système de gestion des épisodes et de réinitialisation de l'environnement.
 
-Le système d'IA pourra être désactivé pendant les essais de l'univers afin de vérifier séparément les éléments physiques et les interactions.
+Le système d'IA peut être désactivé ou remplacé par le contrôle manuel pendant les essais de l'univers afin de vérifier séparément les éléments physiques et les interactions.
 
 **Lien vers le projet / dépôt GitHub :**
 
 https://github.com/enderbird/intelligence-projet-intelligent-2026
 
-**Lien direct vers l'univers fonctionnel :** À compléter lorsque le dossier ou la version fonctionnelle de la scène Unity sera disponible dans le dépôt.
+**Lien direct vers l'univers fonctionnel :** à compléter lorsque le dossier ou la version fonctionnelle de la scène Unity sera disponible dans le dépôt.
 
 ---
 
 # 3. PRÉPARATION DES DONNÉES OU DE L'UNIVERS DE SIMULATION
 
-fIAh utilise des observations numériques d'un environnement physique 3D. Il n'y a donc pas de préparation d'images, de redimensionnement ou d'annotations de type YOLO/COCO prévus à ce stade.
+fIAh utilise des observations numériques d'un environnement physique 3D. Il n'y a donc pas de préparation d'images, de redimensionnement ou d'annotations de type YOLO/COCO.
 
 ## A) Annotations, features, mesures
 
 ### Représentation des données
 
-Les annotations classiques (YOLO, COCO, classes d'images) ne s'appliquent pas au fonctionnement prévu. Les données d'entraînement sont des observations numériques de l'environnement et des actions effectuées par l'agent.
+Les annotations classiques (YOLO, COCO, classes d'images) ne s'appliquent pas au fonctionnement actuel. Les données d'entraînement sont des observations numériques de l'environnement et des actions effectuées par l'agent.
 
-Les principales features envisagées sont :
+Les features actuellement implémentées sont :
 
-| Feature / observation      | Description                                   | Représentation prévue                             |
-| -------------------------- | --------------------------------------------- | ------------------------------------------------- |
-| Position                   | Position du poisson dans l'espace             | Coordonnées `x`, `y`, `z`                         |
-| Orientation                | Orientation du corps du poisson               | Rotation ou représentation vectorielle à préciser |
-| Vitesse linéaire           | Vitesse de déplacement                        | Composantes sur les axes X, Y et Z                |
-| Vitesse angulaire          | Vitesse de rotation                           | Composantes à préciser                            |
-| Distance du fond           | Éloignement du plancher dangereux             | Valeur numérique (`float`)                        |
-| Direction de la nourriture | Direction de la cible relativement au poisson | Vecteur numérique à préciser                      |
-| Distance de la nourriture  | Distance entre le poisson et la cible         | Valeur numérique (`float`)                        |
+| Feature / observation          | Description                                  | Représentation   |
+| ------------------------------ | -------------------------------------------- | ---------------- |
+| Disponibilité du bouton        | Indique si le bouton peut être utilisé       | Valeur numérique |
+| Direction du bouton            | Direction normalisée relativement au poisson | Vecteur X, Y, Z  |
+| Disponibilité de la nourriture | Indique si une nourriture est disponible     | Valeur numérique |
+| Direction de la nourriture     | Direction normalisée relativement au poisson | Vecteur X, Y, Z  |
 
-### Exemple conceptuel d'observation
+Le vecteur comporte donc **8 valeurs** au total.
 
-Exemple illustratif seulement : les valeurs et la structure exacte devront correspondre au code final.
+### Exemple réel de structure d'observation
+
+La structure suivante représente l'organisation exacte des observations dans `CollectObservations()` :
 
 ```text
-position             = (x, y, z)
-vitesse              = (vx, vy, vz)
-vitesse_angulaire    = (wx, wy, wz)
-distance_fond        = d
-direction_nourriture = (dx, dy, dz)
-distance_nourriture  = dn
+observation = [
+    bouton_disponible,
+    direction_bouton_x,
+    direction_bouton_y,
+    direction_bouton_z,
+    nourriture_disponible,
+    direction_nourriture_x,
+    direction_nourriture_y,
+    direction_nourriture_z
+]
 ```
 
-Les observations exactes et leur ordre dans le vecteur ML-Agents restent **à confirmer dans le script de l'agent**.
+Les directions sont normalisées avant d'être ajoutées au `VectorSensor`. Lorsqu'une cible n'est pas disponible, le script utilise une direction nulle (`Vector3.zero`).
 
 ### Actions et mesures de performance
 
-L'agent produira des actions continues représentant l'intensité des forces appliquées dans les six directions de l'espace :
+L'agent produit actuellement **3 actions continues**, correspondant aux trois axes de déplacement :
 
-- Haut / bas (axes Y).
-- Gauche / droite (axes X).
-- Avant / arrière (axes Z).
+- Axe X : déplacement gauche / droite.
+- Axe Y : déplacement haut / bas.
+- Axe Z : déplacement avant / arrière.
 
-Les forces pourront être combinées pour produire des déplacements diagonaux ou intermédiaires. Elles pourront être exprimées relativement aux axes locaux du poisson afin que son orientation influence la direction réelle des forces.
+Les trois valeurs sont regroupées dans un vecteur de mouvement (`Vector3`) et transmises à `fih.Bouger(movement)`.
 
-Mesures et récompenses prévues :
+Les trois actions peuvent être combinées pour produire un mouvement dans plusieurs directions simultanément.
 
-| Situation                                | Évaluation prévue          |
-| ---------------------------------------- | -------------------------- |
-| Atteindre la nourriture                  | Forte récompense positive  |
-| Se rapprocher de la nourriture           | Petite récompense positive |
-| Toucher le fond                          | Forte pénalité et mort     |
-| Rester trop longtemps sans progresser    | Petite pénalité            |
-| Maintenir une orientation stable         | Récompense éventuelle      |
-| Réussir plusieurs recherches successives | Récompenses répétées       |
+Dans le script `Fih`, la direction est limitée à une magnitude maximale de 1, puis appliquée directement à la vitesse du `Rigidbody` en fonction de la vitesse de déplacement configurée.
 
-Les valeurs numériques exactes ne sont pas encore déterminées.
+**Récompenses et pénalités actuellement définies dans `FihAgentController` et `OceanBottom` :**
+
+| Situation                         | Valeur | Comportement              |
+| --------------------------------- | -----: | ------------------------- |
+| Utiliser le bouton de nourriture  |   +0.2 | Récompense positive       |
+| Atteindre la nourriture           |   +1.0 | Récompense positive       |
+| Effectuer une étape de simulation | -0.001 | Pénalité par action       |
+| Toucher le fond océanique         |   -1.0 | Pénalité et fin d'épisode |
+
+La pénalité par étape est définie par la variable `m_stepPenalty` dans `FihAgentController`.
+
+La pénalité de mort est définie par `m_deathPenalty` dans `OceanBottom` et transmise à la méthode `Die()` de l'agent.
+
+### Gestion des épisodes
+
+Deux conditions de fin d'épisode sont actuellement implémentées :
+
+- **Consommation de nourriture :** l'agent reçoit sa récompense, la nourriture est détruite et `EndEpisode()` est appelé.
+- **Collision avec le fond :** l'agent reçoit sa pénalité de mort et `EndEpisode()` est appelé.
+
+La méthode `OnEpisodeBegin()` réinitialise ensuite la position du poisson, ses vitesses, le spawner et le bouton.
 
 ## B) Format informatique & structure de données
 
@@ -201,49 +274,114 @@ Les valeurs numériques exactes ne sont pas encore déterminées.
 - **Langage des scripts de simulation :** C#.
 - **Système physique :** composants Unity `Rigidbody` et `Collider`.
 - **Données d'entraînement :** observations numériques et actions collectées par Unity ML-Agents.
-- **Format de configuration :** YAML pour la configuration d'entraînement ML-Agents.
-- **Images/CSV :** aucun dataset d'images ou CSV principal n'est prévu.
+- **Collecte des observations :** méthode `CollectObservations()` avec un `VectorSensor`.
+- **Gestion des actions :** méthode `OnActionReceived()` avec des `ActionBuffers`.
+- **Démonstrations :** composant `DemonstrationRecorder` pour enregistrer des démonstrations destinées à l'apprentissage par imitation.
+- **Configuration d'entraînement :** fichier YAML pour Unity ML-Agents.
+- **Images/CSV :** aucun dataset d'images ou CSV principal n'est utilisé.
 
-### Structure conceptuelle des éléments
+### Configuration Unity ML-Agents
+
+Le projet utilise le paquet Unity ML-Agents déclaré dans :
+
+`unity/Packages/manifest.json`
+
+Dépendance :
+
+```json
+"com.unity.ml-agents"
+```
+
+La configuration actuelle du composant `Behavior Parameters` sur le poisson est :
+
+| Propriété          | Valeur              |
+| ------------------ | ------------------- |
+| Behavior Name      | `FihLearning`       |
+| Behavior Type      | `Default`           |
+| Model              | `None`              |
+| Actions            | 3 actions continues |
+| Vector Observation | 8                   |
+| Stacked Vectors    | 1                   |
+
+Le modèle est actuellement à `None`, puisque l'agent doit être entraîné et qu'aucun modèle entraîné n'est encore assigné dans l'Inspector.
+
+Le `Behavior Type` peut être modifié par le script `CanvasModeManager` :
+
+- `Default` pour laisser l'agent utiliser le modèle ou le processus d'entraînement.
+- `HeuristicOnly` pour le contrôle manuel du poisson.
+
+La configuration actuelle du composant `Decision Requester` est :
+
+| Propriété                      | Valeur  |
+| ------------------------------ | ------- |
+| Decision Period                | 1       |
+| Decision Step                  | 0       |
+| Take Actions Between Decisions | Enabled |
+
+L'agent demande donc une nouvelle décision à chaque étape de décision, avec une période de 1.
+
+### Structure des principaux scripts
 
 **Poisson / agent :**
 
-- Un objet Unity représentant le corps.
-- Un `Rigidbody` pour la simulation physique.
-- Un ou plusieurs `Collider` pour les collisions.
-- Un script d'agent ML-Agents pour collecter les observations, recevoir les actions et attribuer les récompenses.
+- `Fih.cs` — gestion du mouvement du poisson et du `Rigidbody`.
+- `FihAgentController.cs` — collecte des observations, réception des actions, récompenses et gestion des épisodes.
+- `FihPlayerController.cs` — contrôle manuel du poisson et orientation selon la caméra.
+- `DemonstrationRecorder` — enregistrement des démonstrations de contrôle manuel.
 
 **Nourriture :**
 
-- Un objet Unity placé dans la scène.
-- Une position 3D.
-- Un mécanisme de génération d'une nouvelle position lorsque le poisson l'atteint.
+- `Food.cs` — composant permettant d'identifier l'objet nourriture.
+- `FoodSpawner.cs` — génération et réinitialisation de la nourriture.
+- `Spawner.cs` — gestion de la position aléatoire du générateur et de sa zone de génération.
+
+**Bouton de nourriture :**
+
+- `FoodButton.cs` — gestion de l'interaction, de la disponibilité et de l'activation du bouton.
 
 **Fond :**
 
-- Un objet représentant le plancher.
-- Un `Collider` permettant de détecter le contact avec le poisson.
+- `OceanBottom.cs` — détection du contact avec le poisson, attribution de la pénalité et fin de l'épisode.
 
-### Exemple conceptuel de structure
+### Exemple de structure conceptuelle
 
 ```text
 Poisson
 ├── Rigidbody
 ├── Collider
-└── Agent (script C#)
-    ├── CollectObservations(...)
-    ├── OnActionReceived(...)
-    └── système de récompenses
+├── Behavior Parameters
+├── Decision Requester
+├── Demonstration Recorder
+├── FihAgentController
+│   ├── CollectObservations(...)
+│   ├── OnActionReceived(...)
+│   ├── OnEpisodeBegin()
+│   ├── Heuristic(...)
+│   └── système de récompenses
+├── FihPlayerController
+└── Fih
 
 Nourriture
-├── Transform (position 3D)
-└── Collider
+├── Food
+├── Collider
+└── Transform (position 3D)
 
-Fond
-└── Collider
+FoodSpawner
+└── Spawner
+    ├── Prefab de nourriture
+    └── Zone de génération aléatoire
+
+FoodButton
+├── MeshRenderer
+├── SphereCollider
+└── interaction et disponibilité
+
+OceanBottom
+├── Collider (Is Trigger)
+└── détection de mort et pénalité
 ```
 
-Cette représentation décrit l'organisation prévue ; les noms exacts des classes, objets et scripts dépendront de l'implémentation.
+Cette représentation reprend les composants et noms connus du projet.
 
 ## C) Format mathématique, taille & variation / augmentation
 
@@ -251,84 +389,210 @@ Cette représentation décrit l'organisation prévue ; les noms exacts des class
 
 Les observations sont des valeurs numériques flottantes (`float`) plutôt que des pixels d'image.
 
-Les informations envisagées comprennent notamment :
+Le vecteur d'observation actuel contient 8 valeurs :
 
-- des coordonnées 3D ;
-- des composantes de vitesse linéaire ;
-- des composantes de vitesse angulaire ;
-- une distance au fond ;
-- une direction et une distance vers la nourriture.
+\[
+O = [b_d,b_x,b_y,b_z,f_d,f_x,f_y,f_z]
+\]
 
-Le vecteur d'observation exact n'est pas encore arrêté. Il dépendra de la manière dont les informations seront ajoutées dans `CollectObservations()` et des choix de représentation de l'orientation.
+Plus précisément :
 
-**Exemple de représentation conceptuelle :**
+- \(b_d\) représente la disponibilité du bouton ;
+- \(b_x,b_y,b_z\) représentent les trois composantes de la direction normalisée du bouton ;
+- \(f_d\) représente la disponibilité de la nourriture ;
+- \(f_x,f_y,f_z\) représentent les trois composantes de la direction normalisée de la nourriture.
+
+Le vecteur peut aussi être présenté dans l'ordre exact d'ajout au `VectorSensor` :
 
 ```text
 observation = [
-    position_x, position_y, position_z,
-    vitesse_x, vitesse_y, vitesse_z,
-    vitesse_angulaire_x, vitesse_angulaire_y, vitesse_angulaire_z,
-    distance_fond,
-    direction_nourriture_x, direction_nourriture_y, direction_nourriture_z,
-    distance_nourriture
+    bouton_disponible,
+    direction_bouton_x,
+    direction_bouton_y,
+    direction_bouton_z,
+    nourriture_disponible,
+    direction_nourriture_x,
+    direction_nourriture_y,
+    direction_nourriture_z
 ]
 ```
 
-> Cet exemple illustre les catégories d'informations prévues. Il ne constitue pas encore la dimension officielle du vecteur d'observation : celle-ci devra être vérifiée dans le code.
+Les directions sont normalisées afin de représenter leur orientation sans conserver directement leur magnitude.
 
 ### Sorties du réseau
 
-Le modèle utilisera des actions continues pour doser les forces appliquées au corps du poisson dans les six directions. Les valeurs exactes, leurs bornes et leur correspondance aux forces Unity restent à définir dans le code de l'agent.
+Le modèle utilise trois actions continues :
+
+\[
+A = [a_x,a_y,a_z]
+\]
+
+Chaque valeur représente une composante du mouvement sur un axe :
+
+- \(a_x\) : mouvement sur X ;
+- \(a_y\) : mouvement sur Y ;
+- \(a_z\) : mouvement sur Z.
+
+Ces valeurs sont regroupées dans un `Vector3` et transmises à `fih.Bouger(movement)`.
+
+La méthode Bouger() limite la magnitude du vecteur de direction à 1 et transmet cette direction au système physique du poisson.
+
+Contrairement à l'ancienne implémentation, elle ne modifie plus directement la vélocité du Rigidbody. La direction est conservée dans Fih, puis utilisée dans FixedUpdate() pour appliquer une accélération au poisson.
+
+Le déplacement est donc progressif : le poisson accélère lorsqu'il nage et conserve son inertie lorsqu'il cesse de recevoir une commande de mouvement.
 
 ### Augmentation des données / variation procédurale de l'univers
 
 Il n'y a pas d'augmentation d'images classique dans fIAh.
 
-La variation prévue est procédurale :
+La variation de l'environnement repose principalement sur la randomisation des conditions de départ et la génération de nourriture.
 
-- la nourriture apparaît à une position aléatoire dans un rayon défini autour du poisson ;
-- lorsqu'elle est atteinte, une nouvelle nourriture est générée ;
-- le poisson conserve sa position après avoir mangé, ce qui varie les situations de départ de chaque recherche successive.
+**Variations actuellement implémentées :**
 
-Le concept prévoit donc une variation continue de la cible. La randomisation des positions initiales du poisson et une progression de difficulté ne sont pas encore confirmées.
+- La position initiale du poisson est choisie aléatoirement au début de chaque épisode.
+- La position initiale utilise les bornes locales X [-2.5, 2.5] et Z [-2, 2], avec Y = 0.
+- La vitesse linéaire et la vitesse angulaire du poisson sont remises à zéro au début de l'épisode.
+- Le `FoodSpawner` choisit une nouvelle position dans une zone de dimensions 5 × 2 × 5 autour de sa position initiale lors de sa réinitialisation.
+- Le `FoodButton` choisit une nouvelle coordonnée locale Z entre -2 et 2 lors de sa réinitialisation.
+- Le `FoodSpawner` et le `FoodButton` sont réinitialisés au début de chaque épisode.
+- Lorsque le poisson atteint une nourriture, celle-ci est détruite et l'épisode se termine.
+- Lorsque le poisson touche le fond océanique, l'épisode se termine avec une pénalité.
 
-**Extrait de code :** le code concret de génération aléatoire n'a pas encore été fourni dans les documents des Fiches 0 et 1. Ajouter ici les quelques lignes réellement utilisées dans le script Unity qui choisit une nouvelle position pour la nourriture.
+**Extrait de code réel — position initiale du poisson :**
+
+Le script `FihAgentController`, dans `OnEpisodeBegin()`, utilise une position aléatoire locale :
 
 ```csharp
-// À remplacer par le code réel de génération de la nourriture.
-// La position doit être choisie aléatoirement dans un rayon défini autour du poisson.
+transform.localPosition = new Vector3(
+    UnityEngine.Random.Range(-2.5f, 2.5f),
+    0f,
+    UnityEngine.Random.Range(-2f, 2f)
+);
 ```
+
+**Extrait de code réel — position aléatoire du spawner :**
+
+Dans `Spawner.ResetSpawner()` :
+
+```csharp
+Vector3 randomOffset = new Vector3(
+    Random.Range(-m_spawnArea.x / 2f, m_spawnArea.x / 2f),
+    Random.Range(-m_spawnArea.y / 2f, m_spawnArea.y / 2f),
+    Random.Range(-m_spawnArea.z / 2f, m_spawnArea.z / 2f)
+);
+
+transform.position = m_initialPosition + randomOffset;
+```
+
+La génération aléatoire permet à l'agent de rencontrer différentes configurations spatiales au cours de l'entraînement.
 
 ---
 
-# Préparation préliminaire : avancement et éléments à terminer
+# 4. ENVIRONNEMENT D'ENTRAÎNEMENT
 
-Le concept de l'univers et les principales données nécessaires à l'agent sont définis dans la Fiche 1. La prochaine étape consiste à rendre l'univers Unity fonctionnel et à confirmer les détails techniques dans le code.
+## A) Environnement Python et dépendances
 
-## Éléments déjà définis
+L'entraînement de l'agent est effectué avec Unity ML-Agents et un environnement Python géré par Conda.
+
+**Environnement Conda :**
+
+`fih-ml`
+
+**Fichier de configuration de l'environnement :**
+
+`unity/miniconda/fih_training.yaml`
+
+L'environnement est activé dans une console Anaconda avec :
+
+```bash
+conda activate fih-ml
+```
+
+Le paquet Unity ML-Agents est également déclaré dans le projet Unity dans :
+
+`unity/Packages/manifest.json`
+
+avec la dépendance :
+
+```json
+"com.unity.ml-agents"
+```
+
+## B) Procédure de lancement de l'entraînement
+
+L'entraînement se lance depuis le dossier `unity/miniconda`.
+
+Commande utilisée :
+
+```bash
+# Dans une console Anaconda
+conda activate fih-ml
+
+cd "C:\Users\cedri\Documents\GitHub\intelligence-projet-intelligent-2026\unity\miniconda"
+
+mlagents-learn fih.yaml --run-id=fih_test
+```
+
+Une fois la commande lancée, Unity doit être ouvert avec la scène contenant l'agent et l'environnement de simulation. Le processus d'entraînement peut ensuite communiquer avec l'environnement Unity.
+
+**Identifiant de l'entraînement :** `fih_test`
+
+**Fichier YAML :** le nom `fih.yaml` utilisé dans la commande devra être harmonisé avec le nom `fih_training.yaml` indiqué dans l'arborescence si ces deux noms ne désignent pas le même fichier.
+
+## C) Structure des fichiers liés à l'entraînement
+
+```text
+intelligence-projet-intelligent-2026/
+└── unity/
+    ├── Packages/
+    │   └── manifest.json
+    └── miniconda/
+        └── fih_training.yaml
+```
+
+L'environnement Conda contient les dépendances Python nécessaires à l'entraînement. Unity ML-Agents assure la communication entre la simulation Unity et le processus d'entraînement Python.
+
+---
+
+# PRÉPARATION PRÉLIMINAIRE : AVANCEMENT ET ÉLÉMENTS À TERMINER
+
+Le concept de l'univers et les principales données nécessaires à l'agent sont définis. Les scripts de simulation permettent maintenant de confirmer les observations, les actions, les récompenses, la génération aléatoire de nourriture et les conditions de fin d'épisode.
+
+La configuration Unity ML-Agents est également définie avec 8 observations vectorielles, 3 actions continues et un `Decision Requester` configuré avec une période de décision de 1.
+
+## Éléments déjà définis ou implémentés
 
 - [x] Projet basé sur Unity 3D.
-- [x] Entraînement prévu avec Unity ML-Agents et apprentissage par renforcement.
+- [x] Entraînement avec Unity ML-Agents.
 - [x] Corps du poisson utilisant la physique Unity (`Rigidbody`).
-- [x] Environnement aquatique 3D et fond dangereux.
-- [x] Nourriture générée à une position variable autour du poisson.
-- [x] Renouvellement de la nourriture sans replacer systématiquement le poisson au point de départ.
-- [x] Grandes catégories d'observations identifiées : position, orientation, vitesses, distance du fond et informations sur la nourriture.
-- [x] Actions prévues sous forme de forces continues dans les six directions.
-- [x] Principes de récompenses et de pénalités identifiés.
+- [x] Environnement aquatique 3D.
+- [x] Script `FihAgentController` implémenté.
+- [x] Méthode `CollectObservations()` implémentée.
+- [x] Nombre et ordre des observations confirmés : 8 valeurs.
+- [x] Méthode `OnActionReceived()` implémentée.
+- [x] Trois actions continues reliées au système de mouvement du poisson.
+- [x] Récompense pour l'utilisation du bouton : `0.2`.
+- [x] Récompense pour atteindre la nourriture : `1.0`.
+- [x] Pénalité par étape : `-0.001`.
+- [x] Pénalité de mort au contact du fond : `-1.0`.
+- [x] Fin d'épisode après consommation de nourriture.
+- [x] Fin d'épisode après collision avec le fond.
+- [x] Position initiale aléatoire du poisson.
+- [x] Réinitialisation de la vitesse linéaire et angulaire au début d'un épisode.
+- [x] Génération aléatoire de la position du spawner.
+- [x] Génération aléatoire de la position du bouton sur son axe local Z.
+- [x] Réinitialisation du `FoodSpawner` et du `FoodButton` au début d'un épisode.
+- [x] Détection de nourriture et suppression de l'objet après consommation.
+- [x] Méthode `Heuristic()` pour le contrôle manuel avec le système Input System.
+- [x] Utilisation de `DemonstrationRecorder` pour les démonstrations d'apprentissage par imitation.
+- [x] Configuration `Behavior Parameters` : 3 actions continues et 8 observations.
+- [x] Configuration `Decision Requester` : période de décision de 1.
+- [x] Dépendance Unity ML-Agents déclarée dans `manifest.json`.
+- [x] Environnement Conda `fih-ml` utilisé pour l'entraînement.
+- [x] Commande `mlagents-learn` définie pour lancer l'entraînement.
 
 ## Éléments à compléter ou à vérifier
 
-- [x] Construire et versionner la scène Unity fonctionnelle sans IA.
-- [ ] Implémenter le script de l'agent et `CollectObservations()`.
-- [ ] Confirmer le nombre et l'ordre exacts des observations.
-- [x] Implémenter `OnActionReceived()` et relier les actions aux forces appliquées au `Rigidbody`.
-- [x] Implémenter la génération aléatoire de la nourriture et ajouter l'extrait de code réel.
-- [x] Définir les limites du rayon de génération de la nourriture.
-- [x] Définir les valeurs numériques des récompenses et pénalités.
-- [ ] Définir les conditions de fin d'épisode (mort et/ou limite de temps).
-- [x] Vérifier les collisions avec le fond et la détection de nourriture.
-- [x] Préparer la configuration YAML d'entraînement.
 - [ ] Ajouter les liens directs vers la scène Unity, les scripts et les fichiers de configuration dans GitHub.
 - [ ] Vérifier et documenter les licences des outils et ressources utilisés.
 
@@ -338,6 +602,19 @@ Le concept de l'univers et les principales données nécessaires à l'agent sont
 
 https://github.com/enderbird/intelligence-projet-intelligent-2026
 
-**Lien direct vers les scripts de préparation / l'univers fonctionnel :** À compléter lorsque les fichiers seront présents dans le dépôt.
+**Scripts concernés :**
 
-**Lien vers la configuration d'entraînement ML-Agents :** À compléter.
+- `FihAgentController.cs` — collecte des observations, réception des actions, récompenses et gestion des épisodes.
+- `FihPlayerController.cs` — contrôle manuel du poisson et orientation selon la caméra.
+- `Fih.cs` — gestion du mouvement du poisson et du `Rigidbody`.
+- `Spawner.cs` — gestion de la zone de génération aléatoire.
+- `FoodSpawner.cs` — génération et réinitialisation de la nourriture.
+- `FoodButton.cs` — gestion du bouton de nourriture.
+- `Food.cs` — composant associé à la nourriture.
+- `OceanBottom.cs` — détection de collision avec le fond et gestion de la mort.
+
+**Lien direct vers les scripts et l'univers fonctionnel :** à compléter lorsque les chemins exacts des fichiers seront confirmés dans le dépôt.
+
+**Lien vers la configuration d'entraînement ML-Agents :**
+
+`unity/miniconda/fih_training.yaml` — nom à harmoniser avec le fichier appelé dans la commande d'entraînement.

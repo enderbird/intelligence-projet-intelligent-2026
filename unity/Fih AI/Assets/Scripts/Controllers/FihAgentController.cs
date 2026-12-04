@@ -15,26 +15,29 @@ public class FihAgentController : Agent
     private Fih fih;
     private DemonstrationRecorder m_demonstrationRecorder;
 
-    /* - - - - - - - - - - - - - - - - - - - - */
     public event EventHandler OnAteFood;
     public event EventHandler OnEpisodeBeginEvent;
 
     [SerializeField] private FoodSpawner foodSpawner;
     [SerializeField] private FoodButton foodButton;
 
-    [Header("Movement")]
-
     [Header("Rewards")]
     [SerializeField] private float m_buttonReward = 0.2f;
     [SerializeField] private float m_foodReward = 1f;
     [SerializeField] private float m_stepPenalty = -0.001f;
 
-    /* - - - - - - - - - - - - - - - - - - - - */
+    [SerializeField] private float m_distanceReward = 0.05f;
+
+    private float m_previousTargetDistance;
+
+    private bool m_isDead;
+
     private InputAction m_moveAction;
     private InputAction m_elevationAction;
 
 
-    // Devrait être dans Awake mais fuckery
+    private FihPlayerController m_playerController;
+
     protected override void Awake() {
         base.Awake();
         fih = GetComponent<Fih>();
@@ -53,31 +56,49 @@ public class FihAgentController : Agent
 
         m_moveAction?.Enable();
         m_elevationAction?.Enable();
+
+        m_playerController = GetComponent<FihPlayerController>();
     }
 
     // Called when FoodButton is activated
-    private void HandleFoodButtonUsed(object sender, EventArgs e) {
-        Debug.Log("Fih activated FoodButton!");
+    private void HandleFoodButtonUsed(object sender, EventArgs e)
+    {
         AddReward(m_buttonReward);
+
         foodSpawner.SpawnFood();
+
+        Transform target = GetCurrentTarget();
+        m_previousTargetDistance = target != null ? Vector3.Distance(transform.position, target.position) : 0f;
+    }
+
+    private Transform GetCurrentTarget() {
+        if (foodSpawner.HasFoodSpawned())
+            return foodSpawner.GetLastFoodTransform();
+
+        if (foodButton.CanUseButton())
+            return foodButton.transform;
+
+        return null;
     }
 
 
     public override void OnEpisodeBegin() {
-        // Reset movement
-        fih.Rigidbody.linearVelocity = Vector3.zero;
-        fih.Rigidbody.angularVelocity = Vector3.zero;
+        m_isDead = false;
 
-        // Reset position
+        fih.Arreter(true);
+
         transform.localPosition = new Vector3(
             UnityEngine.Random.Range(-2.5f, 2.5f),
             0f,
             UnityEngine.Random.Range(-2f, 2f)
         );
 
-        // Reset environment
         foodSpawner.ResetSpawner();
         foodButton.ResetButton();
+
+        Transform target = GetCurrentTarget();
+
+        m_previousTargetDistance = target != null ? Vector3.Distance(transform.position, target.position) : 0f;
 
         OnEpisodeBeginEvent?.Invoke(this, EventArgs.Empty);
     }
@@ -87,51 +108,110 @@ public class FihAgentController : Agent
         // Button availability
         sensor.AddObservation(foodButton.CanUseButton() ? 1f : 0f);
 
-        // Direction toward button
+        // Direction toward button (local coordinates)
         Vector3 dirToButton = (foodButton.transform.position - transform.position).normalized;
-        sensor.AddObservation(dirToButton);
+        sensor.AddObservation(transform.InverseTransformDirection(dirToButton));
 
         // Food availability
         bool hasFood = foodSpawner.HasFoodSpawned();
         sensor.AddObservation(hasFood ? 1f : 0f);
 
-        // Direction toward food
-        if (hasFood) {
-            Vector3 dirToFood = (foodSpawner.GetLastFoodTransform().position - transform.position).normalized;
-            sensor.AddObservation(dirToFood);
-        }
-        else {
-            sensor.AddObservation(Vector3.zero);
-        }
+        // Direction toward food (local coordinates)
+        Vector3 dirToFood = hasFood ? (foodSpawner.GetLastFoodTransform().position - transform.position).normalized : Vector3.zero;
+        sensor.AddObservation(transform.InverseTransformDirection(dirToFood));
+
+        // Body orientation relative to the world
+        sensor.AddObservation(transform.up);
+        sensor.AddObservation(transform.forward);
+
+        // Velocity
+        Vector3 localVelocity = transform.InverseTransformDirection(fih.Rigidbody.linearVelocity);
+        sensor.AddObservation(localVelocity / 5f);
+
+        // Angular velocity relative to the body
+        Vector3 localAngularVelocity = transform.InverseTransformDirection(fih.Rigidbody.angularVelocity);
+        sensor.AddObservation(localAngularVelocity);
+    }
+
+    // Both human input and PPO use this exact movement mapping.
+    private void ApplyMovement(Vector3 localDirection)
+    {
+        localDirection = Vector3.ClampMagnitude(localDirection, 1f);
+
+        Vector3 worldDirection = transform.TransformDirection(localDirection);
+
+        fih.Bouger(worldDirection);
     }
 
     public override void OnActionReceived(ActionBuffers actions)
     {
-        float x = actions.ContinuousActions[0];
-        float y = actions.ContinuousActions[1];
-        float z = actions.ContinuousActions[2];
-        Debug.Log($"Agent movement: {x}, {y}, {z}");
+        var a = actions.ContinuousActions;
 
-        Vector3 movement = new Vector3(x, y, z);
+        // Translation
+        Vector3 movement = new Vector3(
+            a[0],
+            a[1],
+            a[2]
+        );
 
-        fih.Bouger(movement);
+        ApplyMovement(movement);
 
-        AddReward(-0.001f);
+        // Rotation
+        Vector3 rotation = new Vector3(
+            a[3],
+            a[4],
+            a[5]
+        );
+
+        fih.Tourner(rotation);
+
+        // Reward progress toward current objective.
+        Transform target = GetCurrentTarget();
+
+        if (target != null)
+        {
+            float currentDistance = Vector3.Distance(transform.position, target.position);
+
+            float distanceDelta = m_previousTargetDistance - currentDistance;
+
+            float reward = Mathf.Clamp(
+                distanceDelta * m_distanceReward,
+                -0.02f,
+                0.02f
+            );
+
+            AddReward(reward);
+
+            m_previousTargetDistance = currentDistance;
+        }
+
+        AddReward(m_stepPenalty);
     }
 
-    public override void Heuristic(in ActionBuffers actionsOut) {
+    public override void Heuristic(in ActionBuffers actionsOut)
+    {
         ActionSegment<float> actions = actionsOut.ContinuousActions;
 
         Vector2 move = m_moveAction.ReadValue<Vector2>();
         float elevation = m_elevationAction.ReadValue<float>();
 
+        // Movement
         actions[0] = move.x;
         actions[1] = elevation;
         actions[2] = move.y;
+
+        // Camera-controlled rotation
+        Vector3 rotation = m_playerController.GetRotationInput();
+
+        actions[3] = rotation.x; // Pitch
+        actions[4] = rotation.y; // Yaw
+        actions[5] = rotation.z; // Roll (0 in player mode)
     }
 
     // Detect food consumption
     private void OnTriggerEnter(Collider other) {
+        if (m_isDead) return;
+
         if (!other.TryGetComponent<Food>(out Food food)) return;
 
         Debug.Log("Fih ate Food!");
@@ -145,5 +225,18 @@ public class FihAgentController : Agent
     public void EnableDemonstrationRecording(bool activated) {
         m_demonstrationRecorder.Record = activated;
         Debug.Log("Demonstration recording enabled ? [" + activated + "]");
+    }
+
+    public void Die(float penalty) {
+        if (m_isDead) return;
+
+        m_isDead = true;
+
+        AddReward(penalty);
+        EndEpisode();
+    }
+
+    private void OnDestroy() {
+        if (foodButton != null) foodButton.OnUsed -= HandleFoodButtonUsed;
     }
 }

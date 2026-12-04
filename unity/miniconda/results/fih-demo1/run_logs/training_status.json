@@ -1,0 +1,65 @@
+{
+    "Fih": {
+        "checkpoints": [
+            {
+                "steps": 599950,
+                "file_path": "results\\fih-demo1\\Fih\\Fih-599950.onnx",
+                "reward": 1.3086765181894104,
+                "creation_time": 1796357382.2442918,
+                "auxillary_file_paths": [
+                    "results\\fih-demo1\\Fih\\Fih-599950.pt"
+                ]
+            },
+            {
+                "steps": 649982,
+                "file_path": "results\\fih-demo1\\Fih\\Fih-649982.onnx",
+                "reward": 1.3565635279967234,
+                "creation_time": 1796357594.5590944,
+                "auxillary_file_paths": [
+                    "results\\fih-demo1\\Fih\\Fih-649982.pt"
+                ]
+            },
+            {
+                "steps": 699962,
+                "file_path": "results\\fih-demo1\\Fih\\Fih-699962.onnx",
+                "reward": 1.3117719981819391,
+                "creation_time": 1796357821.9634452,
+                "auxillary_file_paths": [
+                    "results\\fih-demo1\\Fih\\Fih-699962.pt"
+                ]
+            },
+            {
+                "steps": 749990,
+                "file_path": "results\\fih-demo1\\Fih\\Fih-749990.onnx",
+                "reward": 1.3435699135065078,
+                "creation_time": 1796358035.4869587,
+                "auxillary_file_paths": [
+                    "results\\fih-demo1\\Fih\\Fih-749990.pt"
+                ]
+            },
+            {
+                "steps": 756930,
+                "file_path": "results\\fih-demo1\\Fih\\Fih-756930.onnx",
+                "reward": 1.3404901519417762,
+                "creation_time": 1796358066.7665436,
+                "auxillary_file_paths": [
+                    "results\\fih-demo1\\Fih\\Fih-756930.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 756930,
+            "file_path": "results\\fih-demo1\\Fih.onnx",
+            "reward": 1.3404901519417762,
+            "creation_time": 1796358066.7665436,
+            "auxillary_file_paths": [
+                "results\\fih-demo1\\Fih\\Fih-756930.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

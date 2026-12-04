@@ -1,0 +1,29 @@
+{
+    "Fih": {
+        "checkpoints": [
+            {
+                "steps": 133547,
+                "file_path": "results\\ppo\\Fih\\Fih-133547.onnx",
+                "reward": -1.0000000484287739,
+                "creation_time": 1796349511.5401845,
+                "auxillary_file_paths": [
+                    "results\\ppo\\Fih\\Fih-133547.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 133547,
+            "file_path": "results\\ppo\\Fih.onnx",
+            "reward": -1.0000000484287739,
+            "creation_time": 1796349511.5401845,
+            "auxillary_file_paths": [
+                "results\\ppo\\Fih\\Fih-133547.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

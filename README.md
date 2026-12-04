@@ -15,14 +15,14 @@ Par Cédric Simard
 
 Behavior Parameters
 
-| Property           | Value                |
-| ------------------ | -------------------- |
-| Behavior Name      | FihLearning          |
-| Behavior Type      | Default              |
-| Model              | None                 |
-| Behavior           | 3 continuous actions |
-| Vector Observation | 8                    |
-| Stacked Vectors    | 1                    |
+| Property        | Value                |
+| --------------- | -------------------- |
+| Behavior Name   | Fih                  |
+| Behavior Type   | Default              |
+| Model           | None                 |
+| Behavior        | 3 continuous actions |
+| Space Size      | 20                   |
+| Stacked Vectors | 1                    |
 
 Decision Requester
 
@@ -49,4 +49,13 @@ intelligence-projet-intelligent-2026/
 conda activate fih-ml
 cd "C:\Users\cedri\Documents\GitHub\intelligence-projet-intelligent-2026\unity\miniconda"
 mlagents-learn fih.yaml --run-id=fih_test
+mlagents-learn fih.yaml --run-id=fih-demo1 --time-scale=2
 ```
+
+```bash
+conda activate fih-ml
+cd "C:\Users\cedri\Documents\GitHub\intelligence-projet-intelligent-2026\unity\miniconda\results"
+tensorboard --logdir .
+```
+
+http://localhost:6006

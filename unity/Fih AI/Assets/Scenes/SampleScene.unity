@@ -206,8 +206,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.34141436, y: -0.013324201, z: -0.004840439, w: 0.939806}
-  m_LocalPosition: {x: 0.08090194, y: -2.3886547, z: -2.8525827}
+  m_LocalRotation: {x: 0.15333427, y: 0.8464744, z: 0.35062116, w: -0.3701817}
+  m_LocalPosition: {x: 1.8356227, y: -2.5, z: 1.6972005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -893,6 +893,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpawner
   m_prefabObject: {fileID: 2659398096785434318, guid: 6f895bbd16314534fac6adc2f0ed6963, type: 3}
+  m_spawnArea: {x: 5, y: 2, z: 5}
   m_direction: {x: 1, y: 0, z: 0}
   m_spawnRate: 1
 --- !u!1 &1375377056
@@ -1318,6 +1319,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2037593882791430632, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: m_BrainParameters.VectorObservationSize
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2037593882791430632, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[0]'
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 3488336183613832837, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3
@@ -1337,6 +1346,14 @@ PrefabInstance:
     - target: {fileID: 7277217711617179138, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
       propertyPath: m_Name
       value: Environment
+      objectReference: {fileID: 0}
+    - target: {fileID: 8948780454275321428, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: m_Mass
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8948780454275321428, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: m_LinearDamping
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -274,7 +274,7 @@ Transform:
   m_GameObject: {fileID: 3405919656948522353}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.2575, y: 3.5, z: -2.62746}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -369,8 +369,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3405919656948522353}
   serializedVersion: 5
-  m_Mass: 0.5
-  m_LinearDamping: 1
+  m_Mass: 0.4
+  m_LinearDamping: 0.8
   m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -401,19 +401,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 10
+    VectorObservationSize: 20
     NumStackedVectorObservations: 1
     m_ActionSpec:
-      m_NumContinuousActions: 0
-      BranchSizes: 01000000
-    VectorActionSize: 01000000
+      m_NumContinuousActions: 6
+      BranchSizes: 
+    VectorActionSize: 06000000
     VectorActionDescriptions: []
-    VectorActionSpaceType: 0
+    VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
   m_Model: {fileID: 0}
   m_InferenceDevice: 0
   m_BehaviorType: 0
-  m_BehaviorName: FihAgent
+  m_BehaviorName: Fih
   TeamId: 0
   m_UseChildSensors: 1
   m_UseChildActuators: 1
@@ -431,6 +431,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08354ac05151faa40a4f4ec413031d93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fih
+  m_angularAcceleration: 5
+  m_maxAngularSpeed: 3
+  m_moveAcceleration: 8
+  m_maxSpeed: 5
+  m_buoyancy: 0.95
+  m_waterDrag: 1.2
+  m_waterQuadraticDrag: 0.08
+  m_angularDrag: 2.5
 --- !u!114 &104467878296513948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -449,11 +457,10 @@ MonoBehaviour:
   MaxStep: 1000
   foodSpawner: {fileID: 0}
   foodButton: {fileID: 0}
-  m_moveSpeed: 5
   m_buttonReward: 0.2
   m_foodReward: 1
   m_stepPenalty: -0.001
-  m_invalidButtonPenalty: -0.05
+  m_distanceReward: 0.05
 --- !u!114 &3971905588823303358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467,11 +474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FihController
   m_freelookCamera: {fileID: 266760723678483180}
-  m_quoefficientRecentrement: 8
-  m_forceRecentrement: 0.4
-  m_cameraRecentrementHorizontal: 2
-  m_cameraRecentrementVertical: 2
-  m_cameraRecentrementLateral: 5
+  m_rotationSensitivity: 3
 --- !u!114 &6077359309269781011
 MonoBehaviour:
   m_ObjectHideFlags: 0
