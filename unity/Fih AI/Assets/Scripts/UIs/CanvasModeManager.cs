@@ -12,6 +12,11 @@ public class CanvasModeManager : MonoBehaviour
     private Button m_buttonChangeModePlayer;
 
     /* - - - - - - - - - - - - - - - - - - - - */
+
+    public bool m_playerFirst = false;
+    public float m_defaultSpeed = 1f;
+
+    [Header("Fih peut être nul si environnement existe")]
     [SerializeField] private Fih fih;
     private FihAgentController m_fihAgentController;
     private FihPlayerController m_fihPlayerController;
@@ -37,7 +42,11 @@ public class CanvasModeManager : MonoBehaviour
     }
 
     private void Start() {
-        SetAgentMode();
+
+        if (m_playerFirst) SetPlayerMode();
+        else SetAgentMode();
+
+        Time.timeScale = m_defaultSpeed;
     }
 
     private void OnButtonClickedChangeModeAgent() {

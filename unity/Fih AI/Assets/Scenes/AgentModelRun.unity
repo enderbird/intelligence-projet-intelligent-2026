@@ -1012,6 +1012,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8abcdcfce5d90e4bb26bcd13f353335, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CanvasModeManager
+  m_playerFirst: 0
+  m_defaultSpeed: 1
   fih: {fileID: 0}
 --- !u!1 &1479448453
 GameObject:
@@ -1320,12 +1322,28 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2037593882791430632, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: m_Model
+      value: 
+      objectReference: {fileID: 5022602860645237092, guid: 3e26ad64c77ffe74bb189a3bd5671753, type: 3}
+    - target: {fileID: 2037593882791430632, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: m_BehaviorType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2037593882791430632, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: m_InferenceDevice
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2037593882791430632, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
       propertyPath: m_BrainParameters.VectorObservationSize
       value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 2037593882791430632, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
       propertyPath: 'm_BrainParameters.VectorActionSize.Array.data[0]'
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2436685760495824747, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3488336183613832837, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1342,6 +1360,10 @@ PrefabInstance:
     - target: {fileID: 3715388767549131422, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
       propertyPath: m_LocalPosition.z
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4798811664153100742, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7277217711617179138, guid: 7ca97ed66ed28f641927dbcc91771d7b, type: 3}
       propertyPath: m_Name
